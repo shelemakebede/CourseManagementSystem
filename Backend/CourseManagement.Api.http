@@ -1,0 +1,9 @@
+@baseUrl = http://localhost:5055
+
+GET {{baseUrl}}/health
+
+### Login after a privileged user has been provisioned
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{"username":"admin","password":"CHANGE_ME"}

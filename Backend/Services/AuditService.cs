@@ -1,0 +1,4 @@
+using System.Security.Claims; using CourseManagement.Api.Data; using CourseManagement.Api.Models;
+namespace CourseManagement.Api.Services;
+public interface IAuditService { Task WriteAsync(ClaimsPrincipal user,string action,string entity,string? recordId,string? description,HttpContext? context=null); }
+public sealed class AuditService(ApplicationDbContext db) : IAuditService { public async Task WriteAsync(ClaimsPrincipal user,string action,string entity,string? recordId,string? description,HttpContext? context=null) { int? uid=int.TryParse(user.FindFirstValue(ClaimTypes.NameIdentifier),out var id)?id:null; db.AuditLogs.Add(new AuditLog{UserID=uid,Action=action,EntityName=entity,RecordID=recordId,Description=description,IPAddress=context?.Connection.RemoteIpAddress?.ToString(),ActionDate=DateTime.UtcNow}); await db.SaveChangesAsync(); } }

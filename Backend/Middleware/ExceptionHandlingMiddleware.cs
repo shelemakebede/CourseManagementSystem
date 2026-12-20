@@ -1,0 +1,3 @@
+using System.Net; using System.Text.Json;
+namespace CourseManagement.Api.Middleware;
+public sealed class ExceptionHandlingMiddleware(RequestDelegate next,ILogger<ExceptionHandlingMiddleware> logger){public async Task InvokeAsync(HttpContext context){try{await next(context);}catch(InvalidOperationException ex){context.Response.StatusCode=(int)HttpStatusCode.BadRequest;context.Response.ContentType="application/json";await context.Response.WriteAsync(JsonSerializer.Serialize(new{error=ex.Message}));}catch(Exception ex){logger.LogError(ex,"Unhandled API error");context.Response.StatusCode=500;context.Response.ContentType="application/json";await context.Response.WriteAsync("{\"error\":\"An unexpected server error occurred.\"}");}}}

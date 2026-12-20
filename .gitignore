@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+**/appsettings*.json
+**/secrets.json
+**/node_modules/
+**/dist/
+**/.vite/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
