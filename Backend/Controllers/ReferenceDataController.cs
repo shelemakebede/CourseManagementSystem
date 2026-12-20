@@ -17,7 +17,7 @@ public class ReferenceDataController(
     IAuditService audit) : ControllerBase
 {
     private int UserId =>
-        int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!); 
+        int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
  [HttpGet("departments")] public async Task<IActionResult> Departments()=>Ok(await db.Departments.AsNoTracking().ToListAsync());
  [HttpGet("programs")] public async Task<IActionResult> Programs()=>Ok(await db.Programs.AsNoTracking().ToListAsync());
  [HttpGet("academic-years")] public async Task<IActionResult> AcademicYears()=>Ok(await db.AcademicYears.AsNoTracking().ToListAsync());
@@ -924,7 +924,7 @@ if (!allowedStatuses.Contains(x.Status))
         CourseSection x)
     {
         var section = await db.CourseSections
-        
+
             .FirstOrDefaultAsync(s => s.SectionID == id);
 
         if (section == null)

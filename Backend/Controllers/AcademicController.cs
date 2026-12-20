@@ -329,7 +329,7 @@ if (alreadyEnrolled)
             }
         }
 
-      
+
 // Find all previous attempts for this student and course.
 var previousAttempts = await (
     from enrollment in db.Enrollments
@@ -424,7 +424,7 @@ var enrollmentRecord = new Enrollment
         );
     }
 
-    
+
 [HttpPost("enrollments/{enrollmentId:int}/calculate-grade")]
 [Authorize(Roles = "Instructor,Administrator,Department Head")]
 public async Task<IActionResult> CalculateGrade(int enrollmentId)
@@ -641,7 +641,7 @@ public async Task<IActionResult> CalculateGrade(int enrollmentId)
         return Ok(grade);
     }
 
-    
+
 [HttpPost("final-grades/{id:int}/publish")]
 [Authorize(Roles = "Administrator,Department Head")]
 public async Task<IActionResult> PublishGrade(int id)

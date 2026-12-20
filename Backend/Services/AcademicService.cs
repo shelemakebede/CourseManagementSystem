@@ -40,7 +40,7 @@ public interface IAcademicService
 public sealed class AcademicService(ApplicationDbContext db)
     : IAcademicService
 {
-   
+
 public async Task<GradeResult> CalculateFinalGradeAsync(
     int sectionId,
     int enrollmentId,
@@ -236,7 +236,7 @@ public async Task<GradeResult> CalculateFinalGradeAsync(
 }
 
 
-    
+
 private async Task<GpaResult> CalculateAsync(
     int studentId,
     int? semesterId,
